@@ -1,0 +1,178 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Face Attendance System - Professional</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- College Information Section -->
+    <section class="college-info">
+      <div class="college-header">
+        <h2><i class="fas fa-university"></i> Project Information</h2>
+      </div>
+
+      <div class="college-details">
+        <div class="college-name">
+          <h3>BASAVESHWAR ENGINEERING COLLEGE</h3>
+          <p class="location">Bagalkote - 587102</p>
+        </div>
+
+        <div class="department">
+          <h4><i class="fas fa-graduation-cap"></i> Department</h4>
+          <p>Department of Artificial Intelligence & Machine Learning</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Header Section -->
+    <div class="header">
+      <h1><i class="fas fa-camera"></i> Face Attendance System</h1>
+      <p class="subtitle">Advanced AI-Powered Student Attendance Management</p>
+
+      <div class="stats">
+        <div class="stat-item">
+          <div class="icon"><i class="fas fa-brain"></i></div>
+          <div class="number">AI</div>
+          <div class="label">Powered</div>
+        </div>
+        <div class="stat-item">
+          <div class="icon"><i class="fas fa-clock"></i></div>
+          <div class="number">2-5s</div>
+          <div class="label">Recognition</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Student Database Section -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-icon database">
+          <i class="fas fa-database"></i>
+        </div>
+        <h2>Student Database</h2>
+      </div>
+
+      <div id="known-list">
+        {% if known_names %}
+          <ul>
+            {% for name in known_names %}
+              <li>{{ name }}</li>
+            {% endfor %}
+          </ul>
+        {% else %}
+          <div class="loading">
+            <i class="fas fa-spinner"></i>
+            <span>No student images found. Add images to the <code>students/</code> folder.</span>
+          </div>
+        {% endif %}
+      </div>
+
+      <button id="reload-btn">
+        <i class="fas fa-sync-alt"></i>
+        Reload Database
+      </button>
+    </section>
+
+    <!-- Capture & Recognition Section -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-icon camera">
+          <i class="fas fa-camera"></i>
+        </div>
+        <h2>Capture & Recognition</h2>
+      </div>
+
+      <div class="capture-section">
+        <!-- Webcam Capture -->
+        <div class="capture-card webcam">
+          <h3><i class="fas fa-video"></i> Live Camera</h3>
+          <p>Capture real-time attendance</p>
+          <video id="video" autoplay playsinline width="320" height="240"></video>
+          <canvas id="canvas" width="320" height="240" style="display:none;"></canvas>
+          <img id="preview" alt="Captured image preview" width="320" style="display:none;">
+          <button id="snap">
+            <i class="fas fa-camera"></i>
+            Take Snapshot
+          </button>
+        </div>
+      </div>
+
+      <!-- Recognition Button -->
+      <div style="text-align: center;">
+        <button id="identifyBtn">
+          <i class="fas fa-search"></i>
+          Identify & Mark Attendance
+        </button>
+      </div>
+
+      <!-- Results Display -->
+      <div id="result" style="display: none;"></div>
+    </section>
+
+    <!-- Attendance Records Section -->
+    <section class="panel">
+      <div class="panel-header">
+        <div class="panel-icon attendance">
+          <i class="fas fa-clipboard-list"></i>
+        </div>
+        <h2>Attendance Records</h2>
+      </div>
+
+      <div id="attendance-panel">
+        <div class="attendance-controls">
+          <button id="downloadBtn" onclick="location.href='/download'">
+            <i class="fas fa-download"></i>
+            Download CSV
+          </button>
+          <button id="clearBtn">
+            <i class="fas fa-trash-alt"></i>
+            Clear Records
+          </button>
+        </div>
+
+        <div id="attendance-list">
+          <div class="loading">
+            <i class="fas fa-spinner"></i>
+            <span>Loading attendance records...</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Professional Footer -->
+    <footer>
+      <div style="margin-bottom: 1rem;">
+        <i class="fas fa-info-circle"></i>
+        <strong>Instructions:</strong> Place student images in the <code>students/</code> folder with filenames like <code>John Doe.jpg</code>
+      </div>
+
+      <div style="display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; margin-bottom: 1rem;">
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fas fa-brain" style="color: var(--primary-color);"></i>
+          <small>Powered by DeepFace AI</small>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fas fa-flask" style="color: var(--secondary-color);"></i>
+          <small>Built with Flask</small>
+        </div>
+        <div style="display: flex; align-items: center; gap: 0.5rem;">
+          <i class="fas fa-shield-alt" style="color: var(--success-color);"></i>
+          <small>Secure & Local</small>
+        </div>
+      </div>
+
+      <small style="color: var(--gray-500);">
+        Face Attendance System v2.0 | Professional Edition
+      </small>
+    </footer>
+  </div>
+
+  <script>
+    const KNOWN_URL = '/known';
+  </script>
+  <script src="/static/script.js"></script>
+</body>
+</html>
