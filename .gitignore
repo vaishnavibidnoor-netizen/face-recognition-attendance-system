@@ -1,0 +1,17 @@
+# Personal data: never upload
+students/*
+!students/.gitkeep
+attendance.csv
+*.csv
+.temp_upload.jpg
+
+# Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Secrets and system files
+.env
+.DS_Store
+Thumbs.db
